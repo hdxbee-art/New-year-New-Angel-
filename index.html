@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Tahun Baru 2027 - My Aqua Gelas 🤍</title>
+  <!-- Google Fonts untuk gaya tulisan tangan/seru & rapi sesuai referensi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@0,700;1,600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-maroon: #5e1121;
+      --bg-maroon-mid: #3a0b15;
+      --bg-dark: #0a0a0a;
+      --bg-page2-top: #1d1a19;
+      --bg-page2-bottom: #631234;
+      --accent-pink: #f472b6;
+      --accent-gold: #fde047;
+      --card-bg: #1e1b1a;
+      --text-white: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-white);
+      background: linear-gradient(180deg, var(--bg-maroon) 0%, var(--bg-maroon-mid) 45%, var(--bg-dark) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Canvas Bintang & Kembang Api */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Kontrol Halaman */
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      width: 100%;
+      animation: fadeInPage 0.6s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HALAMAN 1 ================= */
+    #page1 {
+      padding: 36px 16px 60px;
+      text-align: center;
+    }
+
+    .header-p1 {
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .year-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .title-p1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .subtitle-p1 {
+      font-size: 0.98rem;
+      color: #f1d4dc;
+      line-height: 1.5;
+    }
+
+    /* Kartu seperti Foto 1 */
+    .card-foto1 {
+      background-color: #1e1b1a;
+      max-width: 400px;
+      margin: 0 auto 28px;
+      border-radius: 20px;
+      padding: 26px 20px 30px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .foto1-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      min-height: 220px;
+    }
+
+    .helloww-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Roboto Slab', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-left: 18px;
+      margin-top: 6px;
+      user-select: none;
+    }
+
+    .foto-angell-wrap {
+      position: relative;
+      width: 195px;
+      margin-top: 32px;
+      margin-right: -4px;
+    }
+
+    .hearts-deco {
+      position: absolute;
+      top: -34px;
+      left: 18px;
+      font-size: 1.9rem;
+      transform: rotate(-12deg);
+      letter-spacing: 6px;
+    }
+
+    .foto-angell {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      transform: rotate(-6deg);
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      background: #2c2827;
+    }
+
+    .sparkles-deco {
+      position: absolute;
+      left: -18px;
+      top: 52px;
+      font-size: 1.1rem;
+      color: #f9a8d4;
+      font-weight: bold;
+    }
+
+    .angell-title-row {
+      margin-top: 4px;
+      margin-left: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .angell-name {
+      font-family: 'Roboto Slab', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .angell-emoji {
+      font-size: 1.65rem;
+    }
+
+    .subtags-row {
+      position: relative;
+      height: 54px;
+      margin-top: 4px;
+      font-family: 'Oswald', sans-serif;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .tag-minigel {
+      position: absolute;
+      left: 12px;
+      top: 0;
+      transform: rotate(-6deg);
+    }
+
+    .tag-myangell {
+      position: absolute;
+      left: 38%;
+      top: 22px;
+      transform: rotate(7deg);
+    }
+
+    .tag-aquagelas {
+      position: absolute;
+      right: 12px;
+      top: -6px;
+      transform: rotate(-2deg);
+    }
+
+    .card1-message {
+      margin-top: 14px;
+      padding: 16px 14px 4px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+      text-align: center;
+    }
+
+    .card1-message p + p {
+      margin-top: 8px;
+    }
+
+    .card1-message .spacer-p {
+      margin-top: 16px;
+    }
+
+    /* Area Tombol Yuk! */
+    .cta-wrap {
+      margin-top: 22px;
+    }
+
+    .cta-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fde68a;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b91c1c, #e11d48);
+      color: #fff;
+      border: none;
+      padding: 13px 38px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(225, 29, 72, 0.65);
+    }
+
+    /* ================= HALAMAN 2 ================= */
+    #page2 {
+      background: linear-gradient(180deg, #1d1a19 0%, #1d1a19 52%, #5e1135 88%, #70143f 100%);
+      padding: 40px 18px 80px;
+    }
+
+    .p2-container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .p2-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .p2-header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    /* Elemen muncul satu-satu saat digulir (0.5s) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .story-row.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .story-img {
+      width: 48%;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #111;
+    }
+
+    .tilt-left { transform: rotate(-4deg); }
+    .tilt-right { transform: rotate(4deg); }
+
+    .story-text {
+      width: 52%;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #f3f4f6;
+      text-align: center;
+    }
+
+    /* Bagian Bawah Halaman 2 (Foto 3) */
+    .p2-footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 20px;
+    }
+
+    .p2-footer h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.35;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .btn-janji {
+      background-color: #3d1226;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 16px 34px;
+      border-radius: 999px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-janji:hover {
+      background-color: #521833;
+      transform: scale(1.04);
+    }
+
+    /* ================= HALAMAN 3 (WHEEL OF LUCK) ================= */
+    #page3 {
+      background: linear-gradient(180deg, #5e1121 0%, #3a0b15 50%, #0a0a0a 100%);
+      padding: 46px 18px 60px;
+      text-align: center;
+    }
+
+    .p3-container {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .p3-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.35rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .p3-sub {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #f8d7e0;
+      margin-bottom: 6px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 28px auto 26px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid #fde047;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      border: 5px solid #fde047;
+      transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    /* Modal Hasil Wheel */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeInPage 0.35s ease;
+    }
+
+    .modal-box {
+      background: linear-gradient(160deg, #4f101e, #1a090d);
+      border: 2px solid #fde047;
+      border-radius: 22px;
+      padding: 30px 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-promise {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.45;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 18px 14px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-hore {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+
+    .modal-ss {
+      font-size: 0.95rem;
+      color: #f8d7e0;
+      margin-bottom: 22px;
+    }
+
+    .btn-close-modal {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 9px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ==================== HALAMAN 1 ==================== -->
+  <section id="page1" class="page active">
+    <div class="header-p1">
+      <div class="year-badge">✨ SELAMAT TAHUN BARU 2027 ✨</div>
+      <h1 class="title-p1">Happy New Year 2027</h1>
+      <p class="subtitle-p1">Sebuah notes-notes kecil untuk My Aqua Gelas, untuk kisah-kisah kita🤍</p>
+    </div>
+
+    <!-- Kartu meniru tata letak Foto 1 -->
+    <div class="card-foto1">
+      <div class="foto1-top">
+        <div class="helloww-vertical">
+          <span>H</span>
+          <span>e</span>
+          <span>l</span>
+          <span>l</span>
+          <span>o</span>
+          <span>w</span>
+          <span>w</span>
+        </div>
+
+        <div class="foto-angell-wrap">
+          <div class="hearts-deco">❤️❤️</div>
+          <div class="sparkles-deco">✨</div>
+          <!-- Ganti nama file sesuai foto Angell di GitHub -->
+          <img src="foto-angell.png" alt="Angell" class="foto-angell" />
+        </div>
+      </div>
+
+      <div class="angell-title-row">
+        <span class="angell-name">Angell!</span>
+        <span class="angell-emoji">🙃</span>
+      </div>
+
+      <div class="subtags-row">
+        <span class="tag-minigel">My MiniGel🤍</span>
+        <span class="tag-myangell">My angell👰</span>
+        <span class="tag-aquagelas">My aqua gelas😌</span>
+      </div>
+
+      <div class="card1-message">
+        <p>Gimana nihh kabarnyaa?<br>Kalo sakit kucubit ya☺️</p>
+        <p>Kalo sehat juga tetep kuu cubit sihh..<br>Soalnya Imut teruss 🤍🤭</p>
+        <p class="spacer-p">Dahh banyakk banget drama yang kita bikin dan lalui yaa, kaloo engga karena kita turunin ego—engga bakall sampee sinii dehh 😌.</p>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <div class="cta-label">Liat yuk, apa yang dah kita laluin👇</div>
+      <button class="btn-primary" onclick="goToPage('page2')">Yuk!</button>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 2 ==================== -->
+  <section id="page2" class="page">
+    <div class="p2-container">
+      <div class="p2-header reveal">
+        <h1>Udah banyak ya,<br>yang kita lewatin 😉</h1>
+      </div>
+
+      <!-- Baris 1 (Foto 2 atas) -->
+      <div class="story-row reveal">
+        <img src="chat-1.png" alt="Chat kenangan 1" class="story-img tilt-left" />
+        <p class="story-text">
+          Dari mulai Angell selalu minta putus ya.. Jujur gw disitu langsung nge blank ya, tiba-tiba kayak gatau gitu mau ngapain. Tapi pasti karena Angel sakit atau lain-lain, bisa juga karena overthinking.. Intinyaa banyakk bangett yaa Angell ini pikirannya
+        </p>
+      </div>
+
+      <!-- Baris 2 (Foto 2 bawah) -->
+      <div class="story-row reverse reveal">
+        <img src="chat-2.png" alt="Chat kenangan 2" class="story-img tilt-right" />
+        <p class="story-text">
+          Banyak juga ya sesi kita berantem dan selalu adu cekcok lewat chatt😉. Tapi dari chat ini juga gw jadi tauu kalo sebenernya Angell setia dann suka bangett kok.. Itu yang bikin gw tetepp disini, jangan mendem perasaanmu ya Angell, kalo gw ada salah maapinn ya
+        </p>
+      </div>
+
+      <!-- Baris 3 (Foto 3 atas) -->
+      <div class="story-row reveal">
+        <img src="chat-3.png" alt="Chat kenangan 3" class="story-img tilt-left" />
+        <p class="story-text">
+          Walaupun kita ngalamin banyak hal-hal aneh dan engga ber-faedah, tapi kita juga berbagi perasaan di waktu-waktu/mood-mood tertentu yaa😉❤️
+        </p>
+      </div>
+
+      <!-- Baris 4 (Foto 3 tengah) -->
+      <div class="story-row reverse reveal">
+        <img src="chat-4.png" alt="Chat kenangan 4" class="story-img tilt-right" />
+        <p class="story-text">
+          Kita sering banget overthinking sampai saling miss-komunikasi yaa😌, padahal kita ini bisa serasi kalau tidak ada perpecahan. Jangan pernah pisah ya Angell, kita ini dua orang yang saling mencintai, tanpa memandang apapun 🤍
+        </p>
+      </div>
+
+      <!-- Bagian Penutup Halaman 2 (Foto 3 bawah) -->
+      <div class="p2-footer reveal">
+        <h2>Ngga kerasa ya, udah tahun baru aja😉<br>Sampe kita lupa janji kita 🙃</h2>
+        <button class="btn-janji" onclick="goToPage('page3')">Hmm... janjii apa yaa?</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 3 ==================== -->
+  <section id="page3" class="page">
+    <div class="p3-container">
+      <h1 class="p3-title">New Year, New Me</h1>
+      <p class="p3-sub">Tahun yang baru, My Aqua gelas ku inii harus berubahh lebih baikk kann?😉🤍</p>
+      <p class="p3-sub">Mulai dari hubungan kita dulu aja yaa👇</p>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="320" height="320"></canvas>
+      </div>
+
+      <button id="spinBtn" class="btn-primary" onclick="spinWheel()">Putar Roda!</button>
+    </div>
+  </section>
+
+  <!-- MODAL HASIL RODA -->
+  <div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+      <div id="modalPromiseText" class="modal-promise"></div>
+      <div class="modal-hore">Horeeee🥳🥳 Neww year, new Angell🤍🙃</div>
+      <div class="modal-ss">Screenshot dan kasihh ke your bf yaww😉☺️</div>
+      <button class="btn-close-modal" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    /* ========= 1. PINDAH HALAMAN ========= */
+    function goToPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (pageId === 'page2') {
+        checkReveal();
+      }
+      if (pageId === 'page3') {
+        drawWheel();
+      }
+    }
+
+    /* ========= 2. EFEK MUNCUL SATU-SATU SAAT DIGULIR (0.5s) ========= */
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    function checkReveal() {
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.9) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    /* ========= 3. WHEEL OF LUCK (3 BAGIAN) ========= */
+    const promises = [
+      "Aku janji kalau aku bakal selalu terbuka sama my bf🤍",
+      "Aku janji kalau aku engga akan nyerah sama penyakit😌",
+      "Aku janji engga akan sering-sering begadang dan makan engga teratur lagi😏🙃"
+    ];
+
+    const wheelColors = ["#881337", "#be123c", "#4c0519"];
+    let currentRotation = 0;
+    let isSpinning = false;
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheelCanvas');
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 2;
+      const sliceAngle = (2 * Math.PI) / 3;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < 3; i++) {
+        const start = i * sliceAngle - Math.PI / 2;
+        const end = start + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = wheelColors[i];
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#fde047";
+        ctx.stroke();
+
+        // Teks di roda hanya "Aku janji..."
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 20px 'Fredoka', sans-serif";
+        ctx.fillText("Aku janji...", r - 24, 7);
+        ctx.restore();
+      }
+
+      // Titik tengah roda
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = "#fde047";
+      ctx.fill();
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const randomIndex = Math.floor(Math.random() * 3);
+      // Hitung sudut agar panah atas menunjuk bagian randomIndex
+      const sliceDeg = 120;
+      const targetAngleInSlice = randomIndex * sliceDeg + 60;
+      const extraSpins = 360 * 5;
+      const finalDeg = extraSpins + (360 - targetAngleInSlice);
+
+      currentRotation += finalDeg;
+      const canvas = document.getElementById('wheelCanvas');
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        const normalized = (360 - (currentRotation % 360)) % 360;
+        const winnerIndex = Math.floor(normalized / sliceDeg) % 3;
+        document.getElementById('modalPromiseText').textContent = promises[winnerIndex];
+        document.getElementById('resultModal').classList.add('show');
+      }, 4300);
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').classList.remove('show');
+    }
+
+    /* ========= 4. ANIMASI BINTANG LATAR ========= */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 65 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+      }));
+    }
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.7;
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(255, 240, 245, ${opacity})`;
+        bgCtx.fill();
+      });
+      requestAnimationFrame(animateBg);
+    }
+
+    window.addEventListener('resize', resizeBg);
+    resizeBg();
+    animateBg();
+  </script>
+</body>
+</html>
