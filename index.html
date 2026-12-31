@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selamat Tahun Baru 2027 - My Aqua Gelas 🤍</title>
-  <!-- Google Fonts untuk gaya tulisan tangan/seru & rapi sesuai referensi -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@0,700;1,600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
@@ -13,8 +12,6 @@
       --bg-maroon: #5e1121;
       --bg-maroon-mid: #3a0b15;
       --bg-dark: #0a0a0a;
-      --bg-page2-top: #1d1a19;
-      --bg-page2-bottom: #631234;
       --accent-pink: #f472b6;
       --accent-gold: #fde047;
       --card-bg: #1e1b1a;
@@ -35,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* Canvas Bintang & Kembang Api */
     #bgCanvas {
       position: fixed;
       inset: 0;
@@ -45,7 +41,6 @@
       pointer-events: none;
     }
 
-    /* Kontrol Halaman */
     .page {
       display: none;
       position: relative;
@@ -59,9 +54,220 @@
       display: block;
     }
 
+    /* Diletakkan setelah .page.active agar #page0 tetap flex */
+    #page0 {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    #page0.active {
+      display: flex;
+    }
+
     @keyframes fadeInPage {
       from { opacity: 0; transform: translateY(15px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HALAMAN 0 ================= */
+    .countdown-wrap {
+      margin-bottom: 36px;
+    }
+
+    .countdown-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .countdown-sub {
+      font-size: 0.92rem;
+      color: #f1d4dc;
+      margin-bottom: 18px;
+    }
+
+    .timer-grid {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      min-width: 68px;
+      padding: 12px 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .timer-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #f8d7e0;
+    }
+
+    .gift-container {
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 150px;
+      height: 125px;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-container:active .gift-box {
+      transform: scale(0.95);
+    }
+
+    .gift-shake {
+      animation: shakeBox 0.45s ease;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-7deg); }
+      40% { transform: rotate(7deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 166px;
+      height: 36px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      border: 1px solid #e5e7eb;
+    }
+
+    .gift-lid::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 100%;
+      background: #be123c;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 28px;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      width: 30px;
+      height: 26px;
+      border: 6px solid #be123c;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(45deg);
+      margin: 0 -4px;
+    }
+
+    .gift-bow::after {
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 150px;
+      height: 98px;
+      background: #f9fafb;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+    }
+
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 100%;
+      background: #be123c;
+    }
+
+    .gift-body::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 22px;
+      background: #be123c;
+    }
+
+    .gift-hint {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #f8d7e0;
+      font-weight: 600;
+    }
+
+    .gift-warning {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 0.88rem;
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .gift-warning.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ================= HALAMAN 1 ================= */
@@ -100,7 +306,6 @@
       line-height: 1.5;
     }
 
-    /* Kartu seperti Foto 1 */
     .card-foto1 {
       background-color: #1e1b1a;
       max-width: 400px;
@@ -241,7 +446,6 @@
       margin-top: 16px;
     }
 
-    /* Area Tombol Yuk! */
     .cta-wrap {
       margin-top: 22px;
     }
@@ -295,7 +499,6 @@
       color: #ffffff;
     }
 
-    /* Elemen muncul satu-satu saat digulir (0.5s) */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -337,7 +540,6 @@
       text-align: center;
     }
 
-    /* Bagian Bawah Halaman 2 (Foto 3) */
     .p2-footer {
       text-align: center;
       margin-top: 56px;
@@ -427,7 +629,6 @@
       transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
     }
 
-    /* Modal Hasil Wheel */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -494,16 +695,57 @@
 <body>
 
   <canvas id="bgCanvas"></canvas>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="to%20build%20a%20home.mp3" type="audio/mpeg">
+    <source src="to build a home.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ==================== HALAMAN 0: COUNTDOWN & KOTAK HADIAH PUTIH ==================== -->
+  <section id="page0" class="page active">
+    <div class="countdown-wrap">
+      <div class="year-badge">🎁 MENUNGGU 2027 🎁</div>
+      <h1 class="countdown-title">Menuju Tahun Baru 2027</h1>
+      <p class="countdown-sub">Ada hadiah kecil buat My Aqua Gelas 🤍</p>
+
+      <div class="timer-grid">
+        <div class="timer-box">
+          <span id="days" class="timer-num">00</span>
+          <span class="timer-label">Hari</span>
+        </div>
+        <div class="timer-box">
+          <span id="hours" class="timer-num">00</span>
+          <span class="timer-label">Jam</span>
+        </div>
+        <div class="timer-box">
+          <span id="minutes" class="timer-num">00</span>
+          <span class="timer-label">Menit</span>
+        </div>
+        <div class="timer-box">
+          <span id="seconds" class="timer-num">00</span>
+          <span class="timer-label">Detik</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gift-container" onclick="tryOpenGift()">
+      <div id="giftBox" class="gift-box">
+        <div class="gift-bow"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+      </div>
+      <div id="giftHint" class="gift-hint">Ketuk kotak hadiahnya nanti ya 🎀</div>
+      <div id="giftWarning" class="gift-warning">Jangan dibukaa duluu dongg, tunggu tahunn baru yaa 🤍😉</div>
+    </div>
+  </section>
 
   <!-- ==================== HALAMAN 1 ==================== -->
-  <section id="page1" class="page active">
+  <section id="page1" class="page">
     <div class="header-p1">
       <div class="year-badge">✨ SELAMAT TAHUN BARU 2027 ✨</div>
       <h1 class="title-p1">Happy New Year 2027</h1>
       <p class="subtitle-p1">Sebuah notes-notes kecil untuk My Aqua Gelas, untuk kisah-kisah kita🤍</p>
     </div>
 
-    <!-- Kartu meniru tata letak Foto 1 -->
     <div class="card-foto1">
       <div class="foto1-top">
         <div class="helloww-vertical">
@@ -519,7 +761,6 @@
         <div class="foto-angell-wrap">
           <div class="hearts-deco">❤️❤️</div>
           <div class="sparkles-deco">✨</div>
-          <!-- Ganti nama file sesuai foto Angell di GitHub -->
           <img src="foto-angell.png" alt="Angell" class="foto-angell" />
         </div>
       </div>
@@ -555,7 +796,6 @@
         <h1>Udah banyak ya,<br>yang kita lewatin 😉</h1>
       </div>
 
-      <!-- Baris 1 (Foto 2 atas) -->
       <div class="story-row reveal">
         <img src="chat-1.png" alt="Chat kenangan 1" class="story-img tilt-left" />
         <p class="story-text">
@@ -563,7 +803,6 @@
         </p>
       </div>
 
-      <!-- Baris 2 (Foto 2 bawah) -->
       <div class="story-row reverse reveal">
         <img src="chat-2.png" alt="Chat kenangan 2" class="story-img tilt-right" />
         <p class="story-text">
@@ -571,7 +810,6 @@
         </p>
       </div>
 
-      <!-- Baris 3 (Foto 3 atas) -->
       <div class="story-row reveal">
         <img src="chat-3.png" alt="Chat kenangan 3" class="story-img tilt-left" />
         <p class="story-text">
@@ -579,7 +817,6 @@
         </p>
       </div>
 
-      <!-- Baris 4 (Foto 3 tengah) -->
       <div class="story-row reverse reveal">
         <img src="chat-4.png" alt="Chat kenangan 4" class="story-img tilt-right" />
         <p class="story-text">
@@ -587,7 +824,6 @@
         </p>
       </div>
 
-      <!-- Bagian Penutup Halaman 2 (Foto 3 bawah) -->
       <div class="p2-footer reveal">
         <h2>Ngga kerasa ya, udah tahun baru aja😉<br>Sampe kita lupa janji kita 🙃</h2>
         <button class="btn-janji" onclick="goToPage('page3')">Hmm... janjii apa yaa?</button>
@@ -622,6 +858,66 @@
   </div>
 
   <script>
+    /* ========= 0. COUNTDOWN, KOTAK HADIAH PUTIH & MUSIK ========= */
+    const targetTime = new Date('2027-01-01T00:00:00+07:00').getTime();
+    let isUnlocked = false;
+    let warnTimer = null;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        isUnlocked = true;
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.getElementById('giftHint').textContent = 'Sudah Tahun Baru 2027! Ketuk kotak hadiah untuk membuka 🎉';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    function playGiftSong() {
+      const audio = document.getElementById('bgMusic');
+      if (audio) {
+        audio.load();
+        audio.play().catch(() => {});
+      }
+    }
+
+    function tryOpenGift() {
+      if (isUnlocked) {
+        playGiftSong();
+        goToPage('page1');
+      } else {
+        const box = document.getElementById('giftBox');
+        const warn = document.getElementById('giftWarning');
+        box.classList.remove('gift-shake');
+        void box.offsetWidth;
+        box.classList.add('gift-shake');
+
+        warn.classList.add('show');
+        clearTimeout(warnTimer);
+        warnTimer = setTimeout(() => {
+          warn.classList.remove('show');
+        }, 2800);
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     /* ========= 1. PINDAH HALAMAN ========= */
     function goToPage(pageId) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -693,7 +989,6 @@
         ctx.strokeStyle = "#fde047";
         ctx.stroke();
 
-        // Teks di roda hanya "Aku janji..."
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(start + sliceAngle / 2);
@@ -704,7 +999,6 @@
         ctx.restore();
       }
 
-      // Titik tengah roda
       ctx.beginPath();
       ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
       ctx.fillStyle = "#fde047";
@@ -716,7 +1010,6 @@
       isSpinning = true;
 
       const randomIndex = Math.floor(Math.random() * 3);
-      // Hitung sudut agar panah atas menunjuk bagian randomIndex
       const sliceDeg = 120;
       const targetAngleInSlice = randomIndex * sliceDeg + 60;
       const extraSpins = 360 * 5;
